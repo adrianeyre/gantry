@@ -65,7 +65,7 @@
 ├── docs/                                    this documentation, the PRD, ADRs and processes
 │   └── images/                              screenshots, used by the README, these docs and the website
 ├── .github/workflows/ci.yml                 the CI gate, on every pull request and push to main
-├── .github/workflows/release.yml            each green merge to main: version, tag, image, binaries, installers
+├── .github/workflows/release.yml            each merge to main, published once CI passes: version, tag, image, binaries, installers
 ├── .github/workflows/desktop.yml            the desktop app: checks and installers, on desktop changes and for releases
 ├── .github/workflows/pages.yml              the website, on changes to it and after each release
 ├── .releaserc.json                          semantic-release's configuration

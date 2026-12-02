@@ -9,6 +9,20 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/adrianeyre/gantry/actions/workflows/ci.yml?query=branch%3Amain"><img src="https://github.com/adrianeyre/gantry/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI" /></a>
+  <a href="https://codecov.io/gh/adrianeyre/gantry"><img src="https://codecov.io/gh/adrianeyre/gantry/graph/badge.svg?branch=main" alt="Coverage" /></a>
+  <a href="https://github.com/adrianeyre/gantry/actions/workflows/release.yml"><img src="https://github.com/adrianeyre/gantry/actions/workflows/release.yml/badge.svg?branch=main" alt="Release" /></a>
+  <a href="https://github.com/adrianeyre/gantry/actions/workflows/pages.yml"><img src="https://github.com/adrianeyre/gantry/actions/workflows/pages.yml/badge.svg?branch=main" alt="Pages" /></a>
+  <a href="https://github.com/adrianeyre/gantry/releases/latest"><img src="https://img.shields.io/github/v/release/adrianeyre/gantry?sort=semver" alt="Latest release" /></a>
+  <br />
+  <a href="rust-toolchain.toml"><img src="https://img.shields.io/badge/rust-1.99.1-CE422B?logo=rust&logoColor=white" alt="Rust" /></a>
+  <a href="package.json"><img src="https://img.shields.io/badge/node-%3E%3D26-339933?logo=node.js&logoColor=white" alt="Node" /></a>
+  <a href="package.json"><img src="https://img.shields.io/badge/pnpm-%3E%3D12-F69220?logo=pnpm&logoColor=white" alt="pnpm" /></a>
+  <a href="https://www.conventionalcommits.org"><img src="https://img.shields.io/badge/Conventional%20Commits-1.0.0-FE5196?logo=conventionalcommits&logoColor=white" alt="Conventional Commits" /></a>
+  <a href="https://github.com/semantic-release/semantic-release"><img src="https://img.shields.io/badge/semantic--release-conventionalcommits-e10079?logo=semantic-release" alt="semantic-release" /></a>
+</p>
+
+<p align="center">
   <a href="https://gantry.adrianeyre.co.uk">Website</a> ·
   <a href="https://github.com/adrianeyre/gantry/releases/latest">Download</a> ·
   <a href="docs/getting-started.md">Getting started</a> ·

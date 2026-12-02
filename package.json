@@ -25,14 +25,14 @@
     },
     "packageManager": {
       "name": "pnpm",
-      "version": "12.16.1",
+      "version": "12.25.1",
       "onFail": "download"
     }
   },
-  "packageManager": "pnpm@12.16.1",
+  "packageManager": "pnpm@12.25.1",
   "devDependencies": {
-    "@ai-hero/sandcastle": "^0.13.0",
-    "@types/node": "^26.6.6",
+    "@ai-hero/sandcastle": "^0.16.1",
+    "@types/node": "^26.6.11",
     "tsx": "^4.23.15"
   }
 }

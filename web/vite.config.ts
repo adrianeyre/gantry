@@ -58,5 +58,12 @@ export default defineConfig({
     environment: "jsdom",
     setupFiles: ["./src/test-setup.ts"],
     include: ["src/**/*.test.{ts,tsx}"],
+    // `pnpm test --coverage` (CI) writes coverage/lcov.info for Codecov.
+    coverage: {
+      provider: "v8",
+      include: ["src/**/*.{ts,tsx}"],
+      exclude: ["src/**/*.test.{ts,tsx}", "src/test-setup.ts"],
+      reporter: ["text-summary", "lcov"],
+    },
   },
 });

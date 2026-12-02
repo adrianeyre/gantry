@@ -6,3 +6,4 @@ data/
 /target/
 gantry.toml
 site/dist/
+coverage/

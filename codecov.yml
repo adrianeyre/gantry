@@ -1,0 +1,25 @@
+# Codecov (the Coverage badge in the README). CI uploads two reports: the
+# Rust tests' (cargo-llvm-cov, flag `rust`) and the frontend's (Vitest, flag
+# `web`). Coverage is reported, never a gate: CI passing is the gate.
+coverage:
+  status:
+    project:
+      default:
+        informational: true
+    patch:
+      default:
+        informational: true
+
+flags:
+  rust:
+    paths:
+      - crates/
+    carryforward: true
+  web:
+    paths:
+      - web/src/
+    carryforward: true
+
+comment:
+  layout: "condensed_header, diff, flags"
+  require_changes: true

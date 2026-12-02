@@ -25,7 +25,7 @@ Every issue listed under "Blocked by" must already be closed. If one is open, st
 
 - Follow the PRD and every ADR. They are decisions, not suggestions.
 - Never put a credential, a printer access code or a serial number in a prompt, a log or a commit.
-- Rust 1.99.1 in the sandbox (`cargo`, `clippy`, `rustfmt`); Node 26+ (26.13.0 in the sandbox) and pnpm 12.16.1 for the harness.
+- Rust 1.99.1 in the sandbox (`cargo`, `clippy`, `rustfmt`); Node 26+ (26.14.0 in the sandbox) and pnpm 12.25.1 for the harness.
 
 # Task
 

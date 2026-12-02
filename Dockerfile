@@ -6,13 +6,20 @@
 #
 #   docker buildx build --platform linux/amd64,linux/arm64 .
 #   docker buildx build --platform linux/amd64,linux/arm64 --target binaries --output type=local,dest=dist .
+#   docker buildx build --platform linux/amd64,linux/arm64 --build-arg GANTRY_BINARY=prebuilt .
 #
-# The second form exports just the binaries, for the Linux release archives.
+# The second form exports just the binaries. The third builds the image from
+# binaries already built, at dist/linux_<arch>/gantry, and compiles nothing:
+# the release builds each architecture's binary natively, in parallel, and
+# the image is made from those (release.yml).
 
 # Kept in step with rust-toolchain.toml and the root package.json.
 ARG RUST_VERSION=1.99.1
 ARG NODE_VERSION=26
-ARG PNPM_VERSION=12.16.1
+ARG PNPM_VERSION=12.25.1
+# Where the runtime image's binary comes from: `source` (the build stage) or
+# `prebuilt` (dist/linux_<arch>/gantry in the build context).
+ARG GANTRY_BINARY=source
 
 # --- The frontend. Plain JavaScript, so it is built once for every platform.
 FROM --platform=$BUILDPLATFORM node:${NODE_VERSION}-bookworm-slim AS web
@@ -74,13 +81,24 @@ RUN --mount=type=cache,target=/usr/local/cargo/registry,sharing=locked \
     && cargo build --release --locked -p gantry --target "$target" \
     && mkdir -p /out \
     && cp "target/$target/release/gantry" /out/gantry
-# The data directory, made here so the runtime image has it owned by the
-# non-root user. A new named volume copies this ownership, so it is writable.
-RUN mkdir -p /data
 
 # --- Just the binaries, for `--target binaries --output type=local`.
 FROM scratch AS binaries
 COPY --from=build /out/gantry /gantry
+
+# --- The runtime image's binary: compiled above, or one built already.
+FROM binaries AS binary-source
+
+FROM scratch AS binary-prebuilt
+ARG TARGETARCH
+COPY dist/linux_${TARGETARCH}/gantry /gantry
+
+FROM binary-${GANTRY_BINARY} AS binary
+
+# --- The data directory, made here so the runtime image has it owned by the
+# non-root user. A new named volume copies this ownership, so it is writable.
+FROM --platform=$BUILDPLATFORM debian:bookworm-slim AS data
+RUN mkdir -p /data
 
 # --- The runtime image. Distroless "cc" has glibc and libstdc++ (the decoder
 # is C++) and nothing else: no shell, no package manager.
@@ -89,8 +107,8 @@ LABEL org.opencontainers.image.title="Gantry" \
       org.opencontainers.image.description="Monitor and control a Fleet of 3D printers from one screen." \
       org.opencontainers.image.source="https://github.com/adrianeyre/gantry" \
       org.opencontainers.image.licenses="ISC"
-COPY --from=build /out/gantry /usr/local/bin/gantry
-COPY --from=build --chown=65532:65532 /data /data
+COPY --from=binary /gantry /usr/local/bin/gantry
+COPY --from=data --chown=65532:65532 /data /data
 ENV GANTRY_BIND=0.0.0.0:8080 \
     GANTRY_DATA_DIR=/data \
     GANTRY_LOG_FORMAT=json

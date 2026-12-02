@@ -20,7 +20,7 @@ the product ships depends on them.
 
 | Path           | What it is                                                                                         |
 | -------------- | -------------------------------------------------------------------------------------------------- |
-| `Dockerfile`   | The sandbox image: Node 26.13.0, pnpm 12.16.1, Rust 1.99.1 (with clippy and rustfmt), `git`, `gh`, `claude` |
+| `Dockerfile`   | The sandbox image: Node 26.14.0, pnpm 12.25.1, Rust 1.99.1 (with clippy and rustfmt), `git`, `gh`, `claude` |
 | `main.ts`      | The orchestration entrypoint: picks the prompt, refuses to run on `main`, sets up hooks and the sandbox |
 | `export-ca.ts` | `pnpm sandcastle:ca`: writes a gateway's private CA to a file the sandbox can be given             |
 | `prompt.md`    | The committed prompt template, with the sections every brief here needs                            |
@@ -115,7 +115,7 @@ pnpm, so npm refuses with `EBADDEVENGINES`.
 ## The image has to match the project
 
 The root `package.json` requires Node 26 or later (`engines` and `devEngines`)
-and pins pnpm 12.16.1 (`packageManager`). The image pins Node 26.13.0, the
+and pins pnpm 12.25.1 (`packageManager`). The image pins Node 26.14.0, the
 current Node 26 LTS, and the same pnpm, so every sandbox is identical. If
 either changes, change the Dockerfile in the same pull request. A sandbox on
 the wrong Node or pnpm usually installs fine and only fails later, which is
