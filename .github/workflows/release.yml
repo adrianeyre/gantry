@@ -298,6 +298,9 @@ jobs:
           TARGET: ${{ matrix.target }}
         run: |
           rustup toolchain install
+          # The default too, so the Rust cache's key doesn't follow the
+          # runner image's own stable Rust (see ci.yml).
+          rustup default "$(rustup show active-toolchain | cut -d' ' -f1)"
           rustup target add "$TARGET"
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
