@@ -73,7 +73,10 @@ jobs:
       # The embedded server embeds web/dist, so the frontend is built first.
       - run: pnpm install --frozen-lockfile --filter @gantry/web
       - run: pnpm --filter @gantry/web build
-      - run: rustup toolchain install
+      # rust-toolchain.toml's toolchain, the only one left on the runner, so
+      # the Rust cache's key stays put (.github/scripts/setup-rust.sh).
+      - shell: bash
+        run: .github/scripts/setup-rust.sh
       # Only main (a release) and release dry runs save the cache; pull
       # requests share main's.
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
@@ -119,7 +122,10 @@ jobs:
         with:
           cache: true
       - run: pnpm install --frozen-lockfile --filter @gantry/web --filter @gantry/desktop
-      - run: rustup toolchain install
+      # rust-toolchain.toml's toolchain, the only one left on the runner, so
+      # the Rust cache's key stays put (.github/scripts/setup-rust.sh).
+      - shell: bash
+        run: .github/scripts/setup-rust.sh
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           workspaces: desktop/src-tauri

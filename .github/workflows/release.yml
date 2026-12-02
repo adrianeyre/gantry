@@ -48,8 +48,10 @@ on:
 permissions:
   contents: read
 
+# One release at a time, never cancelled half-way. A dry run has a group of
+# its own per branch, so it never holds up a real release on main.
 concurrency:
-  group: release
+  group: ${{ inputs.dry-run && format('release-dry-run-{0}', github.ref) || 'release' }}
   cancel-in-progress: false
 
 env:
@@ -297,7 +299,7 @@ jobs:
         env:
           TARGET: ${{ matrix.target }}
         run: |
-          rustup toolchain install
+          .github/scripts/setup-rust.sh
           rustup target add "$TARGET"
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
