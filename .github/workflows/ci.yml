@@ -66,14 +66,10 @@ jobs:
         with:
           persist-credentials: false
 
-      # The toolchain rust-toolchain.toml names, made the default too: the
-      # Rust cache's key includes the default toolchain's version, which
-      # would otherwise be the runner image's own stable Rust and change
-      # with every image update, missing the cache.
+      # rust-toolchain.toml's toolchain, the only one left on the runner, so
+      # the Rust cache's key stays put (.github/scripts/setup-rust.sh).
       - name: Set up Rust
-        run: |
-          rustup toolchain install
-          rustup default "$(rustup show active-toolchain | cut -d' ' -f1)"
+        run: .github/scripts/setup-rust.sh
 
       # Only main saves the cache, so pull requests share its cache rather
       # than crowding the repository's cache space with their own.
@@ -128,8 +124,7 @@ jobs:
 
       - name: Set up Rust
         run: |
-          rustup toolchain install
-          rustup default "$(rustup show active-toolchain | cut -d' ' -f1)"
+          .github/scripts/setup-rust.sh
           rustup component add llvm-tools-preview
 
       - name: Install cargo-nextest and cargo-llvm-cov
