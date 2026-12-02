@@ -9,3 +9,12 @@ packages:
 # tsx and Vite depend on esbuild, whose postinstall fetches its platform binary.
 allowBuilds:
   esbuild: true
+
+# web/ runs TypeScript 7's tsc (aliased as @typescript/native) beside the
+# TypeScript 6 API (aliased as typescript) that typescript-eslint still
+# needs, as the TypeScript 7 release notes describe. typescript-estree's
+# optional, opt-in @typescript/native peer wants 7.1 for its experimental
+# native parser, which Gantry doesn't turn on, so 7.0 is fine.
+peerDependencyRules:
+  allowedVersions:
+    "@typescript-eslint/typescript-estree>@typescript/native": "7"
