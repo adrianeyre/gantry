@@ -6,6 +6,11 @@
 # part of ci.yml, which needs no WebKitGTK), by hand, or called by
 # release.yml, which passes the release's version and commit and attaches the
 # installers to the GitHub Release. They are unsigned until #77.
+#
+# The checks and the installers run side by side: the installers don't wait
+# for the checks, so a release takes as long as the slowest installer. Node
+# and pnpm come from the root package.json's pins, Rust from
+# rust-toolchain.toml.
 name: Desktop
 
 on:
@@ -43,26 +48,28 @@ env:
 jobs:
   check:
     runs-on: ubuntu-22.04
+    timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ inputs.ref || github.sha }}
+          persist-credentials: false
       - run: sudo apt-get update && sudo apt-get install -y $LINUX_PACKAGES
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 26
-          cache: pnpm
+          node-version-file: package.json
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          cache: true
       # The embedded server embeds web/dist, so the frontend is built first.
-      - run: pnpm install --frozen-lockfile
+      - run: pnpm install --frozen-lockfile --filter @gantry/web
       - run: pnpm --filter @gantry/web build
-      - uses: dtolnay/rust-toolchain@master
-        with:
-          toolchain: 1.99.1
-          components: clippy, rustfmt
-      - uses: Swatinem/rust-cache@v2
+      - run: rustup toolchain install
+      # Only main (a release) saves the cache; pull requests share it.
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           workspaces: desktop/src-tauri
+          save-if: ${{ github.ref == 'refs/heads/main' }}
       - name: Checks
         working-directory: desktop/src-tauri
         env:
@@ -73,7 +80,7 @@ jobs:
           cargo test --locked
 
   installers:
-    needs: check
+    timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
@@ -89,24 +96,25 @@ jobs:
             bundles: deb,appimage
     runs-on: ${{ matrix.runner }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ inputs.ref || github.sha }}
+          persist-credentials: false
       - if: runner.os == 'Linux'
         run: sudo apt-get update && sudo apt-get install -y $LINUX_PACKAGES
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 26
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      - uses: dtolnay/rust-toolchain@master
+          node-version-file: package.json
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with:
-          toolchain: 1.99.1
-      - uses: Swatinem/rust-cache@v2
+          cache: true
+      - run: pnpm install --frozen-lockfile --filter @gantry/web --filter @gantry/desktop
+      - run: rustup toolchain install
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           workspaces: desktop/src-tauri
           key: ${{ matrix.name }}
+          save-if: ${{ github.ref == 'refs/heads/main' }}
       # Unsigned: code signing is not set up yet (PRD §11). The frontend is
       # built by tauri.conf.json's beforeBuildCommand. For a release, the
       # installers are given the release's version: GANTRY_VERSION for the
@@ -133,7 +141,7 @@ jobs:
       - name: List them
         shell: bash
         run: find desktop/src-tauri/target/release/bundle -maxdepth 2 -type f -exec ls -l {} \;
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: desktop-${{ matrix.name }}
           if-no-files-found: error
