@@ -1,33 +1,22 @@
-<p align="center">
-  <img src="web/public/favicon.svg" alt="" width="72" height="72" />
-</p>
+# Gantry
 
-<h1 align="center">Gantry</h1>
+[![CI](https://github.com/adrianeyre/gantry/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/adrianeyre/gantry/actions/workflows/ci.yml?query=branch%3Amain)
+[![Coverage](https://codecov.io/gh/adrianeyre/gantry/graph/badge.svg?branch=main)](https://codecov.io/gh/adrianeyre/gantry)
+[![Release](https://github.com/adrianeyre/gantry/actions/workflows/release.yml/badge.svg?branch=main)](https://github.com/adrianeyre/gantry/actions/workflows/release.yml)
+[![Pages](https://github.com/adrianeyre/gantry/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/adrianeyre/gantry/actions/workflows/pages.yml)
+[![Latest release](https://img.shields.io/github/v/release/adrianeyre/gantry?sort=semver)](https://github.com/adrianeyre/gantry/releases/latest)
+[![Rust](https://img.shields.io/badge/rust-1.99.1-CE422B?logo=rust&logoColor=white)](rust-toolchain.toml)
+[![Node](https://img.shields.io/badge/node-%3E%3D26-339933?logo=node.js&logoColor=white)](package.json)
+[![pnpm](https://img.shields.io/badge/pnpm-%3E%3D12-F69220?logo=pnpm&logoColor=white)](package.json)
+[![Conventional Commits](https://img.shields.io/badge/Conventional%20Commits-1.0.0-FE5196?logo=conventionalcommits&logoColor=white)](https://www.conventionalcommits.org)
+[![semantic-release](https://img.shields.io/badge/semantic--release-conventionalcommits-e10079?logo=semantic-release)](https://github.com/semantic-release/semantic-release)
 
-<p align="center">
-  <strong>A self-hosted dashboard for monitoring and controlling a fleet of 3D printers from one screen.</strong>
-</p>
+A self-hosted dashboard for monitoring and controlling a fleet of 3D printers from one screen.
 
-<p align="center">
-  <a href="https://github.com/adrianeyre/gantry/actions/workflows/ci.yml?query=branch%3Amain"><img src="https://github.com/adrianeyre/gantry/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI" /></a>
-  <a href="https://codecov.io/gh/adrianeyre/gantry"><img src="https://codecov.io/gh/adrianeyre/gantry/graph/badge.svg?branch=main" alt="Coverage" /></a>
-  <a href="https://github.com/adrianeyre/gantry/actions/workflows/release.yml"><img src="https://github.com/adrianeyre/gantry/actions/workflows/release.yml/badge.svg?branch=main" alt="Release" /></a>
-  <a href="https://github.com/adrianeyre/gantry/actions/workflows/pages.yml"><img src="https://github.com/adrianeyre/gantry/actions/workflows/pages.yml/badge.svg?branch=main" alt="Pages" /></a>
-  <a href="https://github.com/adrianeyre/gantry/releases/latest"><img src="https://img.shields.io/github/v/release/adrianeyre/gantry?sort=semver" alt="Latest release" /></a>
-  <br />
-  <a href="rust-toolchain.toml"><img src="https://img.shields.io/badge/rust-1.99.1-CE422B?logo=rust&logoColor=white" alt="Rust" /></a>
-  <a href="package.json"><img src="https://img.shields.io/badge/node-%3E%3D26-339933?logo=node.js&logoColor=white" alt="Node" /></a>
-  <a href="package.json"><img src="https://img.shields.io/badge/pnpm-%3E%3D12-F69220?logo=pnpm&logoColor=white" alt="pnpm" /></a>
-  <a href="https://www.conventionalcommits.org"><img src="https://img.shields.io/badge/Conventional%20Commits-1.0.0-FE5196?logo=conventionalcommits&logoColor=white" alt="Conventional Commits" /></a>
-  <a href="https://github.com/semantic-release/semantic-release"><img src="https://img.shields.io/badge/semantic--release-conventionalcommits-e10079?logo=semantic-release" alt="semantic-release" /></a>
-</p>
-
-<p align="center">
-  <a href="https://gantry.adrianeyre.co.uk">Website</a> ·
-  <a href="https://github.com/adrianeyre/gantry/releases/latest">Download</a> ·
-  <a href="docs/getting-started.md">Getting started</a> ·
-  <a href="docs/">Documentation</a>
-</p>
+**[Website](https://gantry.adrianeyre.co.uk)** ·
+**[Download](https://github.com/adrianeyre/gantry/releases/latest)** ·
+[Getting started](docs/getting-started.md) ·
+[Documentation](docs/)
 
 Gantry is a single Rust binary that runs on an always-on machine on your home or workshop network (a Raspberry Pi, mini PC or NAS). It talks to each printer over the LAN and serves a login-protected website, so you can watch and control every printer from any browser, at home or away. There are desktop apps for Windows, macOS and Linux too, and no vendor cloud is involved.
 
