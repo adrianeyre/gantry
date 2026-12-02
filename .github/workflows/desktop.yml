@@ -29,6 +29,10 @@ on:
         description: The commit to build. Empty for the one that triggered the run.
         type: string
         default: ""
+      save-cache:
+        description: Save the Rust caches even off main (a release dry run, so the next one is quick).
+        type: boolean
+        default: false
 
 # Called by Release, github.workflow is "Release", so a release's build never
 # cancels (or is cancelled by) a pull request's or a manual run's.
@@ -49,6 +53,11 @@ jobs:
   check:
     runs-on: ubuntu-22.04
     timeout-minutes: 30
+    env:
+      # No debug info: the checks never debug, and leaving DWARF out makes
+      # compiling and linking much quicker and the cache much smaller.
+      CARGO_PROFILE_DEV_DEBUG: "0"
+      CARGO_PROFILE_TEST_DEBUG: "0"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -65,11 +74,12 @@ jobs:
       - run: pnpm install --frozen-lockfile --filter @gantry/web
       - run: pnpm --filter @gantry/web build
       - run: rustup toolchain install
-      # Only main (a release) saves the cache; pull requests share it.
+      # Only main (a release) and release dry runs save the cache; pull
+      # requests share main's.
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           workspaces: desktop/src-tauri
-          save-if: ${{ github.ref == 'refs/heads/main' }}
+          save-if: ${{ github.ref == 'refs/heads/main' || inputs.save-cache == true }}
       - name: Checks
         working-directory: desktop/src-tauri
         env:
@@ -114,7 +124,7 @@ jobs:
         with:
           workspaces: desktop/src-tauri
           key: ${{ matrix.name }}
-          save-if: ${{ github.ref == 'refs/heads/main' }}
+          save-if: ${{ github.ref == 'refs/heads/main' || inputs.save-cache == true }}
       # Unsigned: code signing is not set up yet (PRD §11). The frontend is
       # built by tauri.conf.json's beforeBuildCommand. For a release, the
       # installers are given the release's version: GANTRY_VERSION for the

@@ -36,7 +36,8 @@ on:
     branches: [main]
   # By hand, to retry a release. With nothing new to release it does nothing.
   # A dry run builds everything, on any branch, as version 0.0.1-dryrun.<run>,
-  # and publishes nothing: no image push, no tag, no release.
+  # and publishes nothing: no image push, no tag, no release. It saves its
+  # Rust caches, so a second dry run on the branch shows a warm release.
   workflow_dispatch:
     inputs:
       dry-run:
@@ -177,7 +178,7 @@ jobs:
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           key: linux-${{ matrix.arch }}
-          save-if: ${{ github.ref == 'refs/heads/main' }}
+          save-if: ${{ github.ref == 'refs/heads/main' || inputs.dry-run == true }}
       - name: Build
         run: cargo build --release --locked -p gantry
       - name: Package
@@ -301,7 +302,7 @@ jobs:
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           key: ${{ matrix.target }}
-          save-if: ${{ github.ref == 'refs/heads/main' }}
+          save-if: ${{ github.ref == 'refs/heads/main' || inputs.dry-run == true }}
       - name: Build
         shell: bash
         env:
@@ -341,6 +342,7 @@ jobs:
     with:
       version: ${{ needs.version.outputs.version }}
       ref: ${{ needs.version.outputs.sha }}
+      save-cache: ${{ inputs.dry-run == true }}
 
   release:
     name: Publish
