@@ -88,7 +88,7 @@ jobs:
           - runner: windows-latest
             name: windows-x64
             bundles: nsis,msi
-          - runner: macos-14
+          - runner: macos-latest
             name: macos-arm64
             bundles: app,dmg
           - runner: ubuntu-22.04

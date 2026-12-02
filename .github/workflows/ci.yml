@@ -89,6 +89,11 @@ jobs:
     timeout-minutes: 20
     env:
       GANTRY_SKIP_WEB_BUILD: "1"
+      # No debug info: coverage comes from LLVM's own instrumentation, and
+      # leaving DWARF out makes compiling and linking much quicker and the
+      # cache much smaller.
+      CARGO_PROFILE_DEV_DEBUG: "0"
+      CARGO_PROFILE_TEST_DEBUG: "0"
     steps:
       - name: Check out
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
